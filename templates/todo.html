@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Today's TO-DO</title>
+</head>
+<body>
+    <h1>Today's TO-DO</h1>
+    <ul id="todoList"></ul>
+    
+    <div id="buttonContainer">
+        <button id="loadJson">Load</button>
+        <button id="newTask">New Task</button>
+        <button id="saveJson" style="display: none;">Save</button>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2 style="color: #00bfff; margin-bottom: 20px;">Edit Task</h2>
+            
+            <div class="form-group">
+                <label for="editTitle">Title:</label>
+                <input type="text" id="editTitle" placeholder="Enter task title">
+            </div>
+            
+            <div class="form-group">
+                <label for="editBackground">Background:</label>
+                <textarea id="editBackground" placeholder="Enter background information"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="editSolution">Proposed Solution:</label>
+                <textarea id="editSolution" placeholder="Enter proposed solution"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="editStatus">Current Status:</label>
+                <textarea id="editStatus" placeholder="Enter current status"></textarea>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="editSolved">
+                <label for="editSolved">Mark as Solved</label>
+            </div>
+            
+            <div class="modal-buttons">
+                <button onclick="closeEditModal()">Cancel</button>
+                <button onclick="saveEditedTask()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

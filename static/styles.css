@@ -1,0 +1,222 @@
+body {
+    background-color: #343049; /* Dark background */
+    color: #e0e0e0; /* Light text color */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #0066ff; /* Bright blue for the heading */
+    text-align: center;
+}
+
+ul {
+    list-style-type: none; /* Remove default list style */
+    padding: 0;
+}
+
+li {
+    background-color: #ca6200; /* Yellow/orange for not done tasks */
+    border: 1px solid #00bfff; /* Blue border */
+    border-radius: 5px;
+    margin: 10px 0;
+    padding: 15px;
+    transition: background-color 0.3s; /* Smooth hover effect */
+    position: relative; /* For positioning edit button */
+}
+
+li:hover {
+    filter: brightness(1.1); /* Brighten on hover */
+}
+
+li.solved {
+    background-color: #2d9e00; /* Greenish background for solved tasks */
+    color: #ffffff; /* White text for solved tasks */
+}
+
+h2 {
+    color: #82b4ff; /* Bright blue for titles */
+    margin: 0;
+    transition: text-shadow 0.3s; /* Smooth transition for shadow */
+}
+
+h2:hover {
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Shadow effect on hover */
+}
+
+p {
+    margin: 5px 0; /* Space between paragraphs */
+}
+
+#buttonContainer {
+    display: flex; /* Use flexbox for alignment */
+    justify-content: center; /* Center buttons */
+    margin-top: 20px; /* Space above buttons */
+}
+
+button {
+    background-color: #00bfff; /* Bright blue background */
+    color: #1a1a1a; /* Dark text color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 16px; /* Font size */
+    cursor: pointer; /* Pointer cursor on hover */
+    margin: 0 10px; /* Space between buttons */
+    transition: background-color 0.3s; /* Smooth hover effect */
+}
+
+button:hover {
+    background-color: #ffffff; /* Darker background on hover */
+    color: #000000; /* Change text color on hover */
+}
+
+/* Delete button styles */
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    z-index: 10;
+    padding: 0;
+}
+
+.delete-btn:hover {
+    background-color: #cc0000;
+    color: white;
+}
+
+/* Edit button styles */
+.edit-btn {
+    position: absolute;
+    top: 10px;
+    right: 40px;
+    background-color: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    z-index: 10;
+}
+
+.edit-btn:hover {
+    background-color: #0052cc;
+    color: white;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: #2a2640;
+    margin: 5% auto;
+    padding: 30px;
+    border: 2px solid #00bfff;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    color: #e0e0e0;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.close:hover,
+.close:focus {
+    color: #fff;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #00bfff;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #1a1a2e;
+    border: 1px solid #00bfff;
+    border-radius: 5px;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0066ff;
+    box-shadow: 0 0 5px rgba(0, 102, 255, 0.5);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    margin: 0;
+}

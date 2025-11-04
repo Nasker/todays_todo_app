@@ -1,0 +1,67 @@
+{
+  "bugs": [
+    {
+      "title": "The DCP/DAU recorded location message only plays once.",
+      "background": "This causes an issue when the destination is an automated call handling and the operator does not hear the message before they get to the call. Using a pre-determined number (eg. 9) would not work as this would vary depending on the equipment on site.",
+      "proposed_solution": "Play message on repeat until “0” is pressed to acknowledge and then two-way comms is opened. If this is not followed then no location message is played and the call is not properly acknowledged.",
+      "current_status": "On MK775s the message is just played once. DCP's development team should look into this.",
+      "solved": false
+    },
+    {
+      "title": "TOC DAU: Alternating yellow/Green Pictograms",
+      "background": "TOC DAU pictogram LEDs are alternately flashing with no fault seen. When a test call is initiated (P0941) the flashing stops, but after every alarm call the TOC DAU will start flashing until a test call is made. (Otis TR67222, ADL). The fault appears to be that the acknowledgement is not received. This is similar to when the battery or mic/speaker fault is detected and results in flashing pictograms.",
+      "proposed_solution": "",
+      "current_status": "Not Spotted, even breaking the link to avire-hub, thus not getting the ACK, doesn't make the LEDs flash alternately",
+      "solved": false
+    },
+    {
+      "title": "TOC DAU: Battery faults being sent despite battery being disabled.",
+      "background": "Battery faults are being sent to the Hub even though the battery is not enabled and not being monitored on the Hub. Stacey also mentioned that the Hub/DCP can’t differentiate between the DAP and TOC DAU.",
+      "proposed_solution": "Battery enabled then send fault when threshold is reached; Battery disabled then no fault should be sent. Question from my side - is there any problem in connecting both the DCP and DAU battery? Is this the suggested set-up?",
+      "current_status": "Not Spotted",
+      "solved": false
+    },
+    {
+      "title": "TOC DAU Filtering",
+      "background": "Using the alarm button with the filtering is causing an issue as lifts using 0v as the connection but the COP DAU has a Vout. Please let me know if this makes sense to you or whether I should set up time with Manir to discuss in more detail.",
+      "proposed_solution": "",
+      "current_status": "Not Spotted",
+      "solved": false
+    },
+    {
+      "title": "DCP/TOC DAU: TOC DAU dials out by itself when contact is changed.",
+      "background": "This is an issue being seen during initial installation and testing. If the contact is changed then the unit auto dials out. - alarm contact programmed as N/C (P1191), the DAU unit dials out by itself. The engineer must then wait until the call is answered then the unit resets. Sometimes the unit just keeps dialing out and the engineer cannot stop this and cannot get back into the DAU programming.",
+      "proposed_solution": "",
+      "current_status": "If the button is holded in the oposed position to the NC/NO setting, it will trigger the call no matter what, even if it's from the reset",
+      "solved": false
+    },
+    {
+      "title": "DCP with DAU: P079 value keeps changing",
+      "background": "The P079 value keeps changing. The default is 5005 but has previously been 5055 and 5085 and now changed again, using values 5575-5595. France and Germany have raised this. TS would like to know which settings should be used for different scenarios (eg. DCP + New Minion; or Evo with old Minion). As a separate question: Why do parameters change between device models (eg. P023 not for the same thing).",
+      "proposed_solution": "",
+      "current_status": "Not Spotted",
+      "solved": false
+    },
+    {
+      "title": "COP Surface Mount (AC-AES07) – low volume level",
+      "background": "Customers have been complaining that the volume level is low when compared to the TOC DAU. Is it possible to set the default to a higher volume? Also worth noting, sometimes when units are swapped out it works fine; or unit is working but then stops working.",
+      "proposed_solution": "",
+      "current_status": "Not Spotted",
+      "solved": false
+    },
+    {
+      "title": "Mic/Speaker Fault",
+      "background": "When mic/speaker fault is detected, background call is showing as failed. Stacey is checking with Matt to confirm if mic/spk fault should impact the success of a background call but it would be good to understand if this is a HW/FW change or Hub change. They also mentioned they are getting mic/speaker faults when there isn’t one.",
+      "proposed_solution": "",
+      "current_status": "Not Spotted",
+      "solved": false
+    },
+    {
+      "title": "DCP and DAU: Single recorded message per DCP",
+      "background": "This relates to scenarios where a single DCP is supporting multiple lift shafts. There is a single recorded message per DCP, even though that message does allow for “Cabin 1”, “Cabin 2”, etc, up to 4. There are scenarios where a customer may have two DCPs supporting 8x cabins, all in the same building. Eg. Left-wing of General Hospital. This makes it difficult to pinpoint the exact lift. Is it possible to include a unique cabin identifier, preferably recorded per DAU.",
+      "proposed_solution": "",
+      "current_status": "Not Spotted",
+      "solved": false
+    }
+  ]
+}
